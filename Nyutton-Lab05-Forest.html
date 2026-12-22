@@ -297,7 +297,7 @@ function reproduce(rec){
  return a
 }
 const $=id=>document.getElementById(id),cy=1160;
-let land=document.createElement('canvas'),c=land.getContext('2d'),seed=41;land.width=1080;land.height=972;
+let land=document.createElement('canvas'),c=land.getContext('2d'),seed=41;land.width=1560;land.height=1260;
 const rand=()=>((seed=seed*16807%2147483647)/2147483647);
 function oval(x,y,r,h,col,ang=0){c.fillStyle=col;c.beginPath();c.ellipse(x,y,r,h,ang,0,PI*2);c.fill()}
 function path(d,col,stroke,w=3){
@@ -323,14 +323,15 @@ function setupPaper(){
  for(let j=0;j<400;j++){let x=rand()*240,y=rand()*240;g.beginPath();g.moveTo(x,y);g.lineTo(x+rand()*9-4,y+rand()*6-2);g.stroke()}
  $('grain').style.backgroundImage='url('+paper.toDataURL()+')';
  c.scale(1.5,1.5);
+ c.translate(160,192);
  // The ridge, apple tree and ground are a single layer fixed to the planet.
- path('M0 370Q108 275 194 312L277 361 349 327 443 365Q520 324 545 326Q649 255 720 292V585H0Z','#89b9a5');
- path('M0 363Q125 337 301 398Q411 452 526 383Q605 338 720 342V655H0Z','#a8c077');
+ path('M-99 704L-62 486 -37 407 0 370Q108 275 194 312L277 361 349 327 443 365Q520 324 545 326Q649 255 720 292L760 369 790 464 824 690Z','#89b9a5');
+ path('M-88 690L-42 434 0 363Q125 337 301 398Q411 452 526 383Q605 338 720 342L764 420 813 704Z','#a8c077');
  for(let j=0;j<43;j++){
   let x=rand()*760-20,y=450-58*cos(x*.008),k=.38+rand()*.58;
   local(x,y,rand()*.28-.14,k,()=>{path('M-3 7L-2 -56 3 -56 4 7','#6b865b');oval(0,-65,26,45,['#619a77','#73a27a','#538e72'][j%3])})
  }
- path('M0 426Q154 372 391 456Q549 409 720 420V648H0Z','#7fa661');
+ path('M-70 687L-28 462 0 426Q154 372 391 456Q549 409 720 420L757 483 815 680Z','#7fa661');
  for(let i=0;i<80;i++){let x=rand()*720;oval(x,485+23*sin(x*.02),27,48,(['#529569','#63975e','#46886b'])[i%3])}
  // 木は奥の斜面。手前の小道を歩く。
  path('M-44 585L-5 495 39 422 54 322 23 236 -33 183 -24 126 68 218 98 140 84 -5 163 -4 149 109 178 151 238 103 268 52 294 63 272 116 323 121 358 99 367 111 330 138 250 145 188 206 136 284 104 391 98 467 162 534 65 518Z','#714732');
@@ -706,14 +707,14 @@ function skyPaper(){
  const sky=c.createLinearGradient(120,645,734,75);
  sky.addColorStop(0,'#ffe4a2');sky.addColorStop(.35,'#b8d9b9');sky.addColorStop(.68,'#63afaf');sky.addColorStop(1,'#285e77');
  c.fillStyle=sky;c.fillRect(0,0,720,648);
- oval(600,122,55,54,'#f9c554');oval(597,118,52,52,'#ffdf84');
- cloud(619,177,.73,'#fff1cb');cloud(732,170,.81,'#ffedc7');
- cloud(391,438,.51,'#fff5d2b0');cloud(628,518,1.02,'#fff7d7ba');cloud(512,545,.54,'#fff6d4c4');
+ oval(620,434,55,54,'#f9c554');oval(617,430,52,52,'#ffdf84');
+ cloud(638,481,.73,'#fff1cb');cloud(729,475,.81,'#ffedc7');
+ cloud(391,438,.51,'#fff5d2b0');cloud(552,538,.63,'#fff7d7ba');cloud(484,541,.39,'#fff6d4c4');
  for(let j=0;j<52;j++){
   const x=rand()*410+310,y=rand()*626+10;
-  if(hypot(x-600,y-122)>66)oval(x,y,1.7,1.8,'#fffacead')
+  if(hypot(x-620,y-434)>66)oval(x,y,1.7,1.8,'#fffacead')
  }
- for(let [x,y,k] of [[440,105,.8],[538,223,.5],[538,51,.38],[685,249,.76],[609,396,.47],[425,579,.49],[662,44,.56]])star(x,y,k,'#ffeeb2')
+ for(let [x,y,k] of [[440,105,.8],[538,223,.5],[538,51,.38],[685,249,.76],[697,363,.47],[425,579,.49],[662,44,.56]])star(x,y,k,'#ffeeb2')
 }
 function draw(){
  const held=state==='ready'||state==='frozen',end=state==='result',a=w.a;
@@ -729,7 +730,7 @@ function draw(){
  oval(px(0),324,660*zoom,660*zoom,'#447d52');
  oval(px(0)-8,324,658*zoom,658*zoom,'#376b51');
  local(156,324,PI/2,zoom,()=>{
-  c.drawImage(land,-360,-500,720,648);
+  c.drawImage(land,-520,-692,1040,840);
   if(zoom<1){
    for(let d of [-1,1])for(let j=0;j<20;j++){
     let q=d*(.59+j*.06);local(0,660,q,1,()=>{tuft(0,-658,1,'#74a63d');oval(0,-634,11,4,'#9dbd55')})
@@ -788,7 +789,7 @@ function bead(){
  if(water){tick(water,power);if(water.hit||water.far>2.1)water=null}
 }
 function animate(now){
- const delta=prev?min(.1,(now-prev)/1000):0;prev=now;
+ const delta=prev?min(.25,(now-prev)/1000):0;prev=now;
  if(!panel.open&&!document.hidden){
   clock+=delta;since+=delta;
   if(state==='ready'){
